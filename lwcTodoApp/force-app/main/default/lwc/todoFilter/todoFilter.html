@@ -1,0 +1,68 @@
+<template>
+    <lightning-card title="Filters" icon-name="standard:calibration">
+        <div class="slds-var-m-horizontal_medium slds-var-m-vertical_small">
+            <lightning-input
+                label="Search To-Do's"
+                type="search"
+                onchange={handleSearchKeyChange}
+                value={searchKey}
+            ></lightning-input>
+
+           <lightning-combobox
+            label="Sort by"
+            options={sortByOptions}
+            value={selectedSort}       
+            onchange={handleSortChange}   
+            ></lightning-combobox>
+        </div>
+
+        <template if:true={priorities.data}>
+            <div class="priority-section">
+                <h1>Prioritys</h1>
+                <template lwc:if={priorities.data}>
+                    <div class="slds-var-m-top_medium">
+                         <lightning-dual-listbox
+                            name="priorities"
+                            label="Select Priorities"
+                            source-label="Available"
+                            selected-label="Selected"
+                            field-level-help="Choose one or more priorities"
+                            options={priorities.data.values}
+                            value={selectedPriorities}
+                            onchange={handleChange}>
+                        </lightning-dual-listbox>                    
+                    </div>
+                </template>             
+            </div>
+        </template>
+        <template if:true={priorities.error}>
+            <p class="slds-text-color_error">Error loading priorities.</p>
+        </template>
+        
+        <hr>
+
+        <div class="type-section">
+                <h1>Type</h1>
+                <template lwc:if={types.data}>
+                    <div class="slds-var-m-top_medium">
+                         <lightning-dual-listbox
+                            name="types"
+                            label="Select Types"
+                            source-label="Available"
+                            selected-label="Selected"
+                            field-level-help="Choose one or more priorities"
+                            options={types.data.values}
+                            value={selectedTypes}
+                            onchange={handleChange}>
+                        </lightning-dual-listbox>                    
+                    </div>
+                </template>
+                <template lwc:elseif={types.error}>
+                    <p class="slds-text-align_center">Oops! Error occured while loading Type field values</p>
+                </template>
+                <template lwc:else>
+                    <p class="slds-text-align_center">Loading Data...</p>
+                </template>
+        </div>
+    </lightning-card>
+</template>
