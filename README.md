@@ -24,3 +24,6 @@ This app helps users create, edit, delete, and track their tasks directly in Sal
 - **VS Code** with Salesforce Extensions
 <img width="1884" height="767" alt="image" src="https://github.com/user-attachments/assets/db00c9d3-b84b-4950-ae70-2f7841cef1a8" />
 
+<img width="1571" height="588" alt="image" src="https://github.com/user-attachments/assets/0acacf30-7b6f-412d-85d0-4d05cb356294" />
+
+
